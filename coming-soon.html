@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon — Jeff Tielen</title>
-  <meta name="description" content="Part of the portfolio of Jeff Tielen — coming soon.">
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <title>Coming soon — Jeff Tielen</title>
+  <meta name="description" content="Part of the portfolio of Jeff Tielen that is still being built.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +17,10 @@
   Set the feature in ONE of two ways:
     1. data-feature below, e.g. data-feature="projects"
     2. a link with ?feature=..., e.g. coming-soon.html?feature=projects (overrides 1)
-  Leave both empty for a general "this part is still being built" message.
+  Leave both empty for a general "coming soon" message.
+  To park the needle on a station, add the feature to STATIONS in coming-soon.js.
 -->
-<body data-feature="">
+<body class="soon" data-feature="">
   <!-- Background video, tinted to the theme colour -->
   <video class="bg-video" autoplay muted loop playsinline
          poster="src/images/background-poster.jpg" aria-hidden="true">
@@ -29,44 +29,32 @@
   </video>
   <div class="bg-overlay" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-
-  <!-- Corner brackets around the whole screen -->
   <div class="frame" aria-hidden="true"></div>
 
-  <main class="announce">
-    <p class="incoming">
-      <span class="led" aria-hidden="true"></span>
-      <span>INCOMING TRANSMISSION</span>
-    </p>
+  <p class="who">Jeff Tielen</p>
 
-    <!-- filled in by coming-soon.js when a feature is set -->
-    <p class="name" id="feature-label">Jeff Tielen</p>
+  <main class="station-page">
+    <!-- the feature name goes here (set by coming-soon.js); "coming soon" when there is none -->
+    <h1 class="station-name" id="station-name">coming soon</h1>
+    <p class="station-status" id="station-status" hidden>Coming soon</p>
+    <p class="station-note">This part of my portfolio is still being built</p>
 
-    <h1 class="title" data-text="COMING SOON">COMING SOON</h1>
-
-    <p class="tagline" id="feature-tagline">
-      This part of the portfolio is still being built.<br>
-      Stand by for the full transmission.
-    </p>
-
-    <div class="scan" aria-hidden="true">
-      <span class="scan-label">SCANNING</span>
-      <span class="scan-track"><span class="scan-sweep"></span></span>
-      <span class="scan-freq" id="scan-freq">104.20</span>
+    <!-- the tuner's needle, parked on this station -->
+    <div class="dial" id="dial" aria-hidden="true">
+      <div class="scale"></div>
+      <div class="needle"></div>
     </div>
 
-    <!-- Contact: plain, readable, works without JavaScript. Put your real details here. -->
-    <section class="contact" aria-label="Contact">
-      <p class="contact-label">DIRECT LINE</p>
-      <p class="contact-email">
-        <a href="mailto:jeff.tielen@gmail.com" id="contact-email">jeff.tielen@gmail.com</a>
-        <button type="button" class="copy-btn" id="copy-email" hidden>COPY</button>
-      </p>
-      <p class="contact-links">
-        <a href="https://www.linkedin.com/in/jeff-tielen" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-        <a href="https://github.com/KatQwer/" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-      </p>
-    </section>
+    <!-- goes to the previous page; falls back to the home page (see coming-soon.js) -->
+    <a class="go-back" id="go-back" href="index.html">Go Back</a>
   </main>
+
+  <!-- Contact: plain, readable, works without JavaScript -->
+  <footer class="contact" aria-label="Contact">
+    <a href="mailto:jeff.tielen@gmail.com" id="contact-email">jeff.tielen@gmail.com</a>
+    <button type="button" class="copy-btn" id="copy-email" hidden>Copy</button>
+    <a href="https://www.linkedin.com/in/jeff-tielen" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="https://github.com/KatQwer/" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+  </footer>
 </body>
 </html>
