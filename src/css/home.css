@@ -1,38 +1,8 @@
 /* =========================================================
    Home page: a radio tuner with two stations.
-   Builds on coming-soon.css (colours, background, frame, fonts).
-
-   Direction: a shortwave receiver at night. The needle landing
-   on a station is the one bright moment; everything else is quiet.
+   The name, scale and needle come from coming-soon.css (shared base).
    ========================================================= */
 
-:root {
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* one ease-out curve for everything */
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* your name, tucked inside the top-left corner bracket */
-.who {
-  position: fixed;
-  top: 48px;
-  left: 48px;
-  margin: 0;
-  font-family: var(--font-ui);
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: var(--g-text-2);
-}
-
-/* ---------- The tuner ---------- */
 .tuner {
   --pro: 27%;          /* where each station sits on the scale */
   --av: 73%;
@@ -47,37 +17,6 @@
 /* the needle follows whichever station you point at or tab to */
 .tuner:has(.station-pro:hover, .station-pro:focus-visible) { --needle: var(--pro); }
 .tuner:has(.station-av:hover, .station-av:focus-visible)   { --needle: var(--av); }
-
-/* tick scale along the bottom */
-.scale {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 32px;
-  border-bottom: 1px solid var(--g-dim);
-}
-
-.scale::before,
-.scale::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-
-/* small ticks */
-.scale::before {
-  height: 12px;
-  background: repeating-linear-gradient(90deg, var(--g-dim) 0 1px, transparent 1px 2%);
-}
-
-/* every fifth tick taller */
-.scale::after {
-  height: 24px;
-  background: repeating-linear-gradient(90deg, rgba(var(--g-rgb), 0.55) 0 1px, transparent 1px 10%);
-}
 
 /* ---------- Stations ---------- */
 .station {
@@ -128,58 +67,8 @@
   box-shadow: inset 0 -2px 0 var(--g);
 }
 
-/* ---------- Needle ----------
-   A full-width layer that slides with transform (not left/top),
-   so translateX(50%) puts the line at 50% of the scale. */
-.needle {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 76px;
-  pointer-events: none;
-  transform: translateX(var(--needle));
-  transition: transform 400ms var(--ease);
-  /* the one entrance moment: glide in from the left edge to the middle */
-  animation: tune-in 900ms var(--ease) 300ms backwards;
-}
-
-/* the line — the only glow on the page */
-.needle::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 4px;
-  bottom: 0;
-  width: 2px;
-  background: var(--g);
-  box-shadow: 0 0 8px rgba(var(--g-rgb), 0.6);
-}
-
-/* the knob */
-.needle::before {
-  content: "";
-  position: absolute;
-  left: -4px;
-  top: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--g);
-}
-
-/* only a start point: it animates to wherever the needle rests */
-@keyframes tune-in {
-  from { transform: translateX(0%); opacity: 0; }
-}
-
 /* ---------- Narrow screens: the dial turns vertical ---------- */
 @media (max-width: 640px) {
-  .who {
-    top: 36px;
-    left: 36px;
-    font-size: 0.875rem;
-  }
-
   .tuner {
     --pro: 30%;
     --av: 70%;
@@ -188,7 +77,7 @@
   }
 
   /* scale runs down the left side */
-  .scale {
+  .tuner .scale {
     top: 0;
     right: auto;
     width: 32px;
@@ -197,20 +86,20 @@
     border-left: 1px solid var(--g-dim);
   }
 
-  .scale::before,
-  .scale::after {
+  .tuner .scale::before,
+  .tuner .scale::after {
     top: 0;
     right: auto;
     left: 0;
     height: auto;
   }
 
-  .scale::before {
+  .tuner .scale::before {
     width: 12px;
     background: repeating-linear-gradient(180deg, var(--g-dim) 0 1px, transparent 1px 2%);
   }
 
-  .scale::after {
+  .tuner .scale::after {
     width: 24px;
     background: repeating-linear-gradient(180deg, rgba(var(--g-rgb), 0.55) 0 1px, transparent 1px 10%);
   }
@@ -236,7 +125,7 @@
   }
 
   /* needle slides up and down */
-  .needle {
+  .tuner .needle {
     top: 0;
     bottom: 0;
     right: auto;
@@ -246,7 +135,7 @@
     animation-name: tune-in-vertical;
   }
 
-  .needle::after {
+  .tuner .needle::after {
     left: 0;
     right: 4px;
     top: -1px;
@@ -255,7 +144,7 @@
     height: 2px;
   }
 
-  .needle::before {
+  .tuner .needle::before {
     left: auto;
     right: 0;
     top: -4px;
