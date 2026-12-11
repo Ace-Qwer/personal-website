@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coming Soon — Jeff Tielen</title>
-  <meta name="description" content="The portfolio of Jeff Tielen — coming soon.">
+  <meta name="description" content="Part of the portfolio of Jeff Tielen — coming soon.">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,14 @@
   <link rel="stylesheet" href="src/css/coming-soon.css">
   <script src="src/js/coming-soon.js" defer></script>
 </head>
-<body>
+<!--
+  Reusable "coming soon" screen for a single feature.
+  Set the feature in ONE of two ways:
+    1. data-feature below, e.g. data-feature="projects"
+    2. a link with ?feature=..., e.g. coming-soon.html?feature=projects (overrides 1)
+  Leave both empty for a general "this part is still being built" message.
+-->
+<body data-feature="">
   <!-- Background video, tinted to the theme colour -->
   <video class="bg-video" autoplay muted loop playsinline
          poster="src/images/background-poster.jpg" aria-hidden="true">
@@ -32,12 +39,13 @@
       <span>INCOMING TRANSMISSION</span>
     </p>
 
-    <p class="name">Jeff Tielen</p>
+    <!-- filled in by coming-soon.js when a feature is set -->
+    <p class="name" id="feature-label">Jeff Tielen</p>
 
     <h1 class="title" data-text="COMING SOON">COMING SOON</h1>
 
-    <p class="tagline">
-      A new portfolio is on its way.<br>
+    <p class="tagline" id="feature-tagline">
+      This part of the portfolio is still being built.<br>
       Stand by for the full transmission.
     </p>
 
