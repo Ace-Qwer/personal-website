@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon — Jeff Tielen</title>
-  <meta name="description" content="The portfolio of Jeff Tielen — coming soon.">
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <title>Jeff Tielen — Portfolio</title>
+  <meta name="description" content="The portfolio of Jeff Tielen. Tune in to the professional portfolio or the audiovisual experience.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <!-- shared look (background, frame, fonts) + the tuner -->
   <link rel="stylesheet" href="src/css/coming-soon.css">
-  <script src="src/js/coming-soon.js" defer></script>
+  <link rel="stylesheet" href="src/css/home.css">
 </head>
-<body>
+<body class="home">
   <!-- Background video, tinted to the theme colour -->
   <video class="bg-video" autoplay muted loop playsinline
          poster="src/images/background-poster.jpg" aria-hidden="true">
@@ -22,43 +22,25 @@
   </video>
   <div class="bg-overlay" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-
-  <!-- Corner brackets around the whole screen -->
   <div class="frame" aria-hidden="true"></div>
 
-  <main class="announce">
-    <p class="incoming">
-      <span class="led" aria-hidden="true"></span>
-      <span>INCOMING TRANSMISSION</span>
-    </p>
+  <h1 class="who">Jeff Tielen</h1>
 
-    <p class="name">Jeff Tielen</p>
+  <!--
+    The tuner: two stations, the needle rests between them.
+    Both point to the reusable coming-soon page for now —
+    change an href once that experience exists.
+  -->
+  <nav class="tuner" aria-label="Choose how to view the portfolio">
+    <a class="station station-pro" href="coming-soon.html?feature=professional">
+      professional<span class="sr-only"> portfolio</span>
+    </a>
+    <a class="station station-av" href="coming-soon.html?feature=audiovisual-experience">
+      audiovisual<span class="sr-only"> experience</span>
+    </a>
 
-    <h1 class="title" data-text="COMING SOON">COMING SOON</h1>
-
-    <p class="tagline">
-      A new portfolio is on its way.<br>
-      Stand by for the full transmission.
-    </p>
-
-    <div class="scan" aria-hidden="true">
-      <span class="scan-label">SCANNING</span>
-      <span class="scan-track"><span class="scan-sweep"></span></span>
-      <span class="scan-freq" id="scan-freq">104.20</span>
-    </div>
-
-    <!-- Contact: plain, readable, works without JavaScript. Put your real details here. -->
-    <section class="contact" aria-label="Contact">
-      <p class="contact-label">DIRECT LINE</p>
-      <p class="contact-email">
-        <a href="mailto:jeff.tielen@gmail.com" id="contact-email">jeff.tielen@gmail.com</a>
-        <button type="button" class="copy-btn" id="copy-email" hidden>COPY</button>
-      </p>
-      <p class="contact-links">
-        <a href="https://www.linkedin.com/in/jeff-tielen" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-        <a href="https://github.com/KatQwer/" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-      </p>
-    </section>
-  </main>
+    <div class="scale" aria-hidden="true"></div>
+    <div class="needle" aria-hidden="true"></div>
+  </nav>
 </body>
 </html>
