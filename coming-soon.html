@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming soon — Jeff Tielen</title>
+  <meta name="description" content="Part of the portfolio of Jeff Tielen that is still being built.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/coming-soon.css">
+  <script src="src/js/coming-soon.js" defer></script>
+</head>
+<!--
+  Reusable "coming soon" screen for a single feature.
+  Set the feature in ONE of two ways:
+    1. data-feature below, e.g. data-feature="projects"
+    2. a link with ?feature=..., e.g. coming-soon.html?feature=projects (overrides 1)
+  Leave both empty for a general "coming soon" message.
+  To park the needle on a station, add the feature to STATIONS in coming-soon.js.
+-->
+<body class="soon" data-feature="">
+  <!-- Background video, tinted to the theme colour -->
+  <video class="bg-video" autoplay muted loop playsinline
+         poster="src/images/background-poster.jpg" aria-hidden="true">
+    <source src="src/videos/background.webm" type="video/webm">
+    <source src="src/videos/background.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <p class="who">Jeff Tielen</p>
+
+  <main class="station-page">
+    <!-- the feature name goes here (set by coming-soon.js); "coming soon" when there is none -->
+    <h1 class="station-name" id="station-name">coming soon</h1>
+    <p class="station-status" id="station-status" hidden>Coming soon</p>
+    <p class="station-note">This part of my portfolio is still being built</p>
+
+    <!-- the tuner's needle, parked on this station -->
+    <div class="dial" id="dial" aria-hidden="true">
+      <div class="scale"></div>
+      <div class="needle"></div>
+    </div>
+
+    <!-- goes to the previous page; falls back to the home page (see coming-soon.js) -->
+    <a class="go-back" id="go-back" href="index.html">Go Back</a>
+  </main>
+
+  <!-- Contact: plain, readable, works without JavaScript -->
+  <footer class="contact" aria-label="Contact">
+    <a href="mailto:jeff.tielen@gmail.com" id="contact-email">jeff.tielen@gmail.com</a>
+    <button type="button" class="copy-btn" id="copy-email" hidden>Copy</button>
+    <a href="https://www.linkedin.com/in/jeff-tielen" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="https://github.com/KatQwer/" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+  </footer>
+</body>
+</html>
